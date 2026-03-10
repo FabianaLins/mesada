@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>🪙 Minha Mesada</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0f1e;
+  --card: #111827;
+  --card2: #1a2438;
+  --yellow: #fbbf24;
+  --green: #34d399;
+  --red: #f87171;
+  --blue: #60a5fa;
+  --purple: #a78bfa;
+  --pink: #f472b6;
+  --gold: #f59e0b;
+  --orange: #fb923c;
+  --border: rgba(255,255,255,0.07);
+  --text: #f1f5f9;
+  --muted: rgba(255,255,255,0.45);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* BG */
+.bg-orbs {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+}
+.orb {
+  position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.12;
+}
+.orb1 { width: 400px; height: 400px; background: #6366f1; top: -100px; left: -100px; animation: drift 12s ease-in-out infinite alternate; }
+.orb2 { width: 300px; height: 300px; background: #f59e0b; bottom: 100px; right: -80px; animation: drift 9s ease-in-out infinite alternate-reverse; }
+.orb3 { width: 250px; height: 250px; background: #34d399; top: 50%; left: 50%; animation: drift 15s ease-in-out infinite alternate; }
+@keyframes drift { 0% { transform: translate(0,0); } 100% { transform: translate(30px, 25px); } }
+
+.wrap { position: relative; z-index: 1; max-width: 480px; margin: 0 auto; padding: 0 16px 100px; }
+
+/* HEADER */
+header {
+  padding: 28px 0 20px;
+  text-align: center;
+}
+.header-avatar {
+  width: 70px; height: 70px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--yellow), var(--orange));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem;
+  margin: 0 auto 12px;
+  box-shadow: 0 0 30px rgba(251,191,36,0.35);
+  animation: glow 3s ease-in-out infinite;
+}
+@keyframes glow {
+  0%,100% { box-shadow: 0 0 20px rgba(251,191,36,0.3); }
+  50% { box-shadow: 0 0 45px rgba(251,191,36,0.6); }
+}
+.header-name {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.9rem;
+  background: linear-gradient(135deg, var(--yellow), var(--orange));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.header-sub { color: var(--muted); font-size: 0.85rem; margin-top: 3px; }
+
+/* DATE NAV */
+.date-nav {
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  margin: 16px 0;
+}
+.date-arrow {
+  background: var(--card2); border: 1px solid var(--border);
+  border-radius: 50%; width: 36px; height: 36px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 1rem; transition: all 0.2s;
+  color: white;
+}
+.date-arrow:hover { background: var(--yellow); color: var(--bg); }
+.date-label {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.1rem;
+  color: var(--yellow);
+  min-width: 180px; text-align: center;
+}
+
+/* MESADA CARD */
+.mesada-card {
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  border: 1px solid rgba(251,191,36,0.25);
+  border-radius: 22px;
+  padding: 20px;
+  margin-bottom: 18px;
+  position: relative;
+  overflow: hidden;
+}
+.mesada-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--yellow), var(--orange), var(--pink));
+}
+.mesada-row {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 14px;
+}
+.mesada-label { font-size: 0.82rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+.mesada-val {
+  font-family: 'Fredoka One', cursive;
+  font-size: 2rem;
+  color: var(--green);
+}
+.mesada-base { font-size: 0.75rem; color: var(--muted); }
+.stars-row {
+  display: flex; align-items: center; gap: 8px;
+}
+.star-count {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.1rem;
+  color: var(--yellow);
+}
+.progress-track {
+  height: 10px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 10px; overflow: hidden;
+  flex: 1;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--yellow), var(--orange));
+  border-radius: 10px;
+  transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* SECTION TITLE */
+.section-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.1rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 22px 0 10px;
+  display: flex; align-items: center; gap: 8px;
+}
+.section-title::after {
+  content: ''; flex: 1; height: 1px; background: var(--border);
+}
+
+/* TASK CARD */
+.task-card {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  display: flex; align-items: center; gap: 14px;
+  transition: all 0.2s;
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+  overflow: hidden;
+}
+.task-card::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+  width: 3px; border-radius: 3px 0 0 3px;
+  background: var(--border);
+  transition: background 0.3s;
+}
+.task-card.done { border-color: rgba(52,211,153,0.25); background: rgba(52,211,153,0.05); }
+.task-card.done::before { background: var(--green); }
+.task-card.missed { border-color: rgba(248,113,113,0.25); background: rgba(248,113,113,0.04); }
+.task-card.missed::before { background: var(--red); }
+
+.task-icon { font-size: 1.6rem; flex-shrink: 0; }
+.task-info { flex: 1; }
+.task-name { font-weight: 800; font-size: 0.95rem; line-height: 1.3; }
+.task-time { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+.task-status {
+  width: 42px; height: 42px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem;
+  background: rgba(255,255,255,0.05);
+  border: 2px solid var(--border);
+  flex-shrink: 0;
+  transition: all 0.25s;
+}
+.task-card.done .task-status {
+  background: rgba(52,211,153,0.15);
+  border-color: var(--green);
+  animation: popIn 0.3s ease;
+}
+.task-card.missed .task-status {
+  background: rgba(248,113,113,0.15);
+  border-color: var(--red);
+}
+@keyframes popIn {
+  0% { transform: scale(0.5); }
+  70% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+/* MAMA CONTROLS */
+.mama-btn {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  background: var(--card2); border: 1px solid var(--border);
+  border-radius: 10px; padding: 7px 12px;
+  font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.8rem;
+  color: var(--muted); cursor: pointer; transition: all 0.2s;
+  margin-top: 5px;
+}
+.mama-btn:hover { color: white; border-color: rgba(255,255,255,0.2); }
+.mama-btn.active-miss { color: var(--red); border-color: rgba(248,113,113,0.4); background: rgba(248,113,113,0.08); }
+
+/* BONUS SECTION */
+.bonus-banner {
+  background: linear-gradient(135deg, #1a0f2e, #2d1b4e);
+  border: 2px solid rgba(167,139,250,0.4);
+  border-radius: 22px;
+  padding: 22px 20px;
+  margin-bottom: 18px;
+  position: relative;
+  overflow: hidden;
+}
+.bonus-banner::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at top right, rgba(167,139,250,0.15) 0%, transparent 60%);
+  pointer-events: none;
+}
+.bonus-sparkles {
+  position: absolute; top: 10px; right: 15px;
+  font-size: 1.8rem;
+  animation: spin 4s linear infinite;
+}
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+.bonus-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(167,139,250,0.2);
+  border: 1px solid rgba(167,139,250,0.4);
+  border-radius: 50px; padding: 4px 12px;
+  font-size: 0.72rem; font-weight: 800; color: var(--purple);
+  text-transform: uppercase; letter-spacing: 0.07em;
+  margin-bottom: 10px;
+}
+.bonus-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.5rem;
+  color: white;
+  margin-bottom: 6px;
+}
+.bonus-title span {
+  background: linear-gradient(135deg, var(--purple), var(--pink));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.bonus-desc {
+  font-size: 0.88rem; color: rgba(255,255,255,0.6); margin-bottom: 16px; line-height: 1.5;
+}
+.bonus-highlight {
+  background: rgba(167,139,250,0.15);
+  border: 1px solid rgba(167,139,250,0.3);
+  border-radius: 14px; padding: 14px 16px;
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 14px;
+}
+.bonus-amount {
+  font-family: 'Fredoka One', cursive;
+  font-size: 2rem;
+  color: var(--purple);
+  white-space: nowrap;
+}
+.bonus-amount-label { font-size: 0.8rem; color: rgba(255,255,255,0.5); }
+
+.bonus-books { margin-top: 10px; }
+.bonus-book-item {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 12px; padding: 12px 14px;
+  margin-bottom: 8px;
+  display: flex; align-items: center; gap: 12px;
+}
+.bonus-book-item input[type="text"] {
+  flex: 1; background: transparent; border: none; outline: none;
+  color: white; font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.9rem;
+}
+.bonus-book-item input[type="text"]::placeholder { color: var(--muted); }
+.bonus-book-check {
+  width: 32px; height: 32px; border-radius: 50%;
+  border: 2px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 1rem; transition: all 0.2s;
+  flex-shrink: 0;
+}
+.bonus-book-check.done {
+  background: rgba(167,139,250,0.2);
+  border-color: var(--purple);
+  animation: popIn 0.3s ease;
+}
+.add-book-btn {
+  width: 100%; padding: 11px;
+  background: rgba(167,139,250,0.1);
+  border: 1.5px dashed rgba(167,139,250,0.35);
+  border-radius: 12px;
+  color: var(--purple);
+  font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.9rem;
+  cursor: pointer; transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.add-book-btn:hover { background: rgba(167,139,250,0.18); }
+
+/* MAMA PANEL */
+.mama-panel {
+  background: var(--card);
+  border: 1.5px solid rgba(251,191,36,0.2);
+  border-radius: 22px;
+  padding: 20px;
+  margin-top: 22px;
+}
+.mama-panel-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.2rem; color: var(--yellow); margin-bottom: 14px;
+  display: flex; align-items: center; gap: 8px;
+}
+.month-summary {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px;
+}
+.summary-box {
+  background: var(--card2); border-radius: 14px; padding: 14px;
+  text-align: center;
+}
+.summary-num {
+  font-family: 'Fredoka One', cursive; font-size: 1.7rem;
+}
+.summary-label { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+.pay-btn {
+  width: 100%; padding: 14px;
+  background: linear-gradient(135deg, var(--yellow), var(--orange));
+  border: none; border-radius: 14px;
+  font-family: 'Fredoka One', cursive; font-size: 1.1rem;
+  color: var(--bg); cursor: pointer; transition: all 0.2s;
+}
+.pay-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(251,191,36,0.3); }
+
+/* TOAST */
+.toast {
+  position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: var(--card2); border: 1px solid var(--border);
+  border-radius: 50px; padding: 10px 22px;
+  font-weight: 800; font-size: 0.9rem;
+  opacity: 0; pointer-events: none; z-index: 999;
+  transition: all 0.3s; white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* CONFETTI */
+.conf { position: fixed; pointer-events: none; z-index: 998; border-radius: 2px; animation: confFall 1.4s ease-out forwards; }
+@keyframes confFall {
+  0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(540deg); opacity: 0; }
+}
+
+/* BOTTOM NAV */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: rgba(10,15,30,0.95);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-around;
+  padding: 10px 0 16px; z-index: 100;
+}
+.nav-item {
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  font-size: 0.7rem; font-weight: 800; color: var(--muted);
+  cursor: pointer; transition: all 0.2s;
+  padding: 4px 16px; border-radius: 12px;
+}
+.nav-item.active { color: var(--yellow); }
+.nav-item span { font-size: 1.3rem; }
+
+/* Pages */
+.page { display: none; }
+.page.active { display: block; }
+
+/* Badges */
+.badges-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+}
+.badge-card {
+  background: var(--card); border: 1.5px solid var(--border);
+  border-radius: 16px; padding: 16px 10px;
+  text-align: center; transition: all 0.2s;
+}
+.badge-card.unlocked { border-color: rgba(251,191,36,0.4); background: rgba(251,191,36,0.05); }
+.badge-emoji { font-size: 2rem; margin-bottom: 6px; }
+.badge-name { font-size: 0.75rem; font-weight: 800; color: var(--muted); }
+.badge-card.unlocked .badge-name { color: var(--yellow); }
+
+@media (max-width: 360px) {
+  .task-name { font-size: 0.88rem; }
+  .bonus-title { font-size: 1.3rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="bg-orbs">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+</div>
+
+<div class="wrap">
+
+  <!-- PAGE: HOME -->
+  <div class="page active" id="page-home">
+    <header>
+      <div class="header-avatar">🦸</div>
+      <div class="header-name">Minha Mesada</div>
+      <div class="header-sub">Faça suas tarefas e ganhe suas estrelas! ⭐</div>
+    </header>
+
+    <div class="date-nav">
+      <button class="date-arrow" onclick="changeDay(-1)">◀</button>
+      <div class="date-label" id="date-label">Hoje</div>
+      <button class="date-arrow" onclick="changeDay(1)">▶</button>
+    </div>
+
+    <!-- MESADA CARD -->
+    <div class="mesada-card">
+      <div class="mesada-row">
+        <div>
+          <div class="mesada-label">💰 Mesada do mês</div>
+          <div class="mesada-val" id="mesada-val">R$ 0,00</div>
+          <div class="mesada-base">Base: R$ 50,00 + bônus livros</div>
+        </div>
+        <div style="text-align:right">
+          <div class="mesada-label">⭐ Estrelas</div>
+          <div style="font-family:'Fredoka One';font-size:1.5rem;color:var(--yellow)" id="stars-display">0 / 0</div>
+        </div>
+      </div>
+      <div class="stars-row">
+        <div class="progress-track">
+          <div class="progress-fill" id="month-progress" style="width:0%"></div>
+        </div>
+        <div class="star-count" id="pct-display">0%</div>
+      </div>
+    </div>
+
+    <!-- MORNING TASKS -->
+    <div class="section-title">🌅 De manhã</div>
+    <div id="tasks-manha"></div>
+
+    <!-- AFTERNOON TASKS -->
+    <div class="section-title">🌞 Tarde</div>
+    <div id="tasks-tarde"></div>
+
+    <!-- NIGHT TASKS -->
+    <div class="section-title">🌙 Noite</div>
+    <div id="tasks-noite"></div>
+  </div>
+
+  <!-- PAGE: BONUS -->
+  <div class="page" id="page-bonus">
+    <header>
+      <div style="height:20px"></div>
+      <div style="font-family:'Fredoka One';font-size:2rem;text-align:center;margin-bottom:4px">📚 Bônus Livros</div>
+      <div style="text-align:center;color:var(--muted);font-size:0.85rem">Leia, faça o resumo e ganhe mais!</div>
+    </header>
+
+    <div class="bonus-banner">
+      <div class="bonus-sparkles">✨</div>
+      <div class="bonus-badge">⚡ Super Bônus</div>
+      <div class="bonus-title">Cada livro lido = <span>+R$ 20,00</span> na mesada!</div>
+      <div class="bonus-desc">Leia um livro, escreva um resumo mostrando para a mamãe, e ganhe <strong style="color:var(--purple)">R$ 20 reais extras</strong> na sua mesada deste mês! Quanto mais livros, mais grana! 🚀</div>
+      <div class="bonus-highlight">
+        <div style="font-size:2.5rem">🏆</div>
+        <div>
+          <div class="bonus-amount" id="bonus-total">+R$ 0,00</div>
+          <div class="bonus-amount-label">Total bônus este mês</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">📖 Livros este mês</div>
+    <div class="bonus-books" id="bonus-books-list"></div>
+    <button class="add-book-btn" onclick="addBook()">➕ Adicionar livro</button>
+  </div>
+
+  <!-- PAGE: MAMAE -->
+  <div class="page" id="page-mama">
+    <header>
+      <div style="height:20px"></div>
+      <div style="font-family:'Fredoka One';font-size:2rem;text-align:center;margin-bottom:4px">👩 Painel da Mamãe</div>
+      <div style="text-align:center;color:var(--muted);font-size:0.85rem">Acompanhe e gerencie as tarefas</div>
+    </header>
+
+    <div class="mama-panel">
+      <div class="mama-panel-title">📊 Resumo do Mês</div>
+      <div class="month-summary">
+        <div class="summary-box">
+          <div class="summary-num" id="sum-stars" style="color:var(--yellow)">0</div>
+          <div class="summary-label">⭐ Estrelas ganhas</div>
+        </div>
+        <div class="summary-box">
+          <div class="summary-num" id="sum-missed" style="color:var(--red)">0</div>
+          <div class="summary-label">😢 Tarefas perdidas</div>
+        </div>
+        <div class="summary-box">
+          <div class="summary-num" id="sum-books" style="color:var(--purple)">0</div>
+          <div class="summary-label">📚 Livros lidos</div>
+        </div>
+        <div class="summary-box">
+          <div class="summary-num" id="sum-total" style="color:var(--green)">R$ 0</div>
+          <div class="summary-label">💰 Total a pagar</div>
+        </div>
+      </div>
+      <button class="pay-btn" onclick="markPaid()">✅ Marcar Mesada como Paga!</button>
+    </div>
+
+    <div class="section-title">⚙️ Configurações</div>
+    <div style="background:var(--card);border-radius:16px;padding:16px;border:1px solid var(--border)">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+        <span style="font-weight:800;font-size:0.9rem">Resetar tarefas do dia</span>
+        <button onclick="resetDay()" style="background:rgba(248,113,113,0.15);border:1px solid rgba(248,113,113,0.3);color:var(--red);border-radius:10px;padding:7px 14px;font-family:'Nunito',sans-serif;font-weight:800;font-size:0.82rem;cursor:pointer">Resetar</button>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <span style="font-weight:800;font-size:0.9rem">Resetar mês inteiro</span>
+        <button onclick="resetMonth()" style="background:rgba(248,113,113,0.15);border:1px solid rgba(248,113,113,0.3);color:var(--red);border-radius:10px;padding:7px 14px;font-family:'Nunito',sans-serif;font-weight:800;font-size:0.82rem;cursor:pointer">Resetar Mês</button>
+      </div>
+    </div>
+
+    <div class="section-title">🏆 Conquistas</div>
+    <div class="badges-grid" id="badges-grid"></div>
+  </div>
+
+</div><!-- /wrap -->
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+  <div class="nav-item active" id="nav-home" onclick="goPage('home')"><span>🏠</span>Início</div>
+  <div class="nav-item" id="nav-bonus" onclick="goPage('bonus')"><span>📚</span>Bônus</div>
+  <div class="nav-item" id="nav-mama" onclick="goPage('mama')"><span>👩</span>Mamãe</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────
+const TASKS = [
+  // Manhã
+  { id:'acordar',  name:'Acordar', icon:'⏰', time:'Hora de levantar!', period:'manha' },
+  { id:'cama',     name:'Arrumar a cama', icon:'🛏️', time:'Logo ao acordar', period:'manha' },
+  { id:'dentes1',  name:'Escovar os dentes', icon:'🪥', time:'De manhã', period:'manha' },
+  { id:'cafe',     name:'Tomar café da manhã', icon:'🥐', time:'Café gostoso!', period:'manha' },
+  { id:'licao',    name:'Fazer lição / Estudar', icon:'📚', time:'Antes do banho', period:'manha' },
+  { id:'banho1',   name:'Tomar banho', icon:'🚿', time:'10:30', period:'manha' },
+  { id:'almoco',   name:'Almoçar', icon:'🍽️', time:'11:00', period:'tarde' },
+  { id:'arrumar',  name:'Se arrumar', icon:'👕', time:'11:30', period:'tarde' },
+  { id:'transp',   name:'Esperar o transporte escolar', icon:'🚌', time:'12:00', period:'tarde' },
+  // Tarde / chegada
+  { id:'banho2',   name:'Chegar e tomar banho', icon:'🛁', time:'Ao chegar 17:40', period:'tarde' },
+  { id:'agenda',   name:'Olhar a agenda da escola', icon:'📋', time:'Após o banho', period:'tarde' },
+  // Noite
+  { id:'jantar',   name:'Jantar', icon:'🍜', time:'19:30', period:'noite' },
+  { id:'jogar',    name:'Jogar / Tempo livre', icon:'🎮', time:'20:00 – 20:40', period:'noite' },
+  { id:'dentes2',  name:'Escovar os dentes', icon:'🦷', time:'21:00', period:'noite' },
+  { id:'dormir',   name:'Dormir! Boa noite! 😴', icon:'🌙', time:'21:00', period:'noite' },
+];
+
+const BADGES = [
+  { id:'streak3',  name:'3 dias seguidos!', emoji:'🔥', cond: s => s.streak >= 3 },
+  { id:'streak7',  name:'1 semana!', emoji:'🌟', cond: s => s.streak >= 7 },
+  { id:'perfect',  name:'Dia perfeito!', emoji:'💎', cond: s => s.perfectDays >= 1 },
+  { id:'book1',    name:'1° Livro!', emoji:'📖', cond: s => s.books >= 1 },
+  { id:'book3',    name:'3 Livros!', emoji:'📚', cond: s => s.books >= 3 },
+  { id:'paid',     name:'Mesada recebida!', emoji:'💰', cond: s => s.paid >= 1 },
+];
+
+const WEEKDAYS = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const MONTHS = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+
+// ── STATE ──────────────────────────────────────────────
+let viewDate = new Date();
+viewDate.setHours(0,0,0,0);
+
+function dateKey(d) {
+  return d.toISOString().split('T')[0];
+}
+
+function loadState() {
+  try { return JSON.parse(localStorage.getItem('mesada_v2') || '{}'); } catch(e) { return {}; }
+}
+function saveState(s) { localStorage.setItem('mesada_v2', JSON.stringify(s)); }
+
+let state = loadState();
+// state = { tasks: { 'YYYY-MM-DD': { taskId: 'done'|'missed'|null } }, books: [ {title,done,month} ], stats: {} }
+if (!state.tasks) state.tasks = {};
+if (!state.books) state.books = [];
+if (!state.stats) state.stats = { streak:0, lastDone:'', perfectDays:0, books:0, paid:0 };
+
+// ── HELPERS ──────────────────────────────────────────────
+function getDayTasks(d) {
+  const k = dateKey(d);
+  if (!state.tasks[k]) state.tasks[k] = {};
+  return state.tasks[k];
+}
+
+function setTask(taskId, status) {
+  const k = dateKey(viewDate);
+  if (!state.tasks[k]) state.tasks[k] = {};
+  state.tasks[k][taskId] = status;
+  saveState(state);
+  renderHome();
+  updateStats();
+}
+
+function currentMonthBooks() {
+  const now = new Date();
+  const m = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0');
+  return state.books.filter(b => b.month === m);
+}
+
+function calcMesada() {
+  // Count all done tasks this month
+  const now = new Date();
+  const year = now.getFullYear(), month = now.getMonth();
+  let done = 0, missed = 0, total = 0;
+  Object.entries(state.tasks).forEach(([k, dayTasks]) => {
+    const d = new Date(k + 'T00:00:00');
+    if (d.getFullYear() === year && d.getMonth() === month) {
+      Object.values(dayTasks).forEach(v => {
+        if (v === 'done') { done++; total++; }
+        else if (v === 'missed') { missed++; total++; }
+      });
+    }
+  });
+  const booksDone = currentMonthBooks().filter(b => b.done).length;
+  const bonus = booksDone * 20;
+  const base = 50;
+  const pct = total > 0 ? done / total : 0;
+  const earned = Math.round(base * pct * 100) / 100 + bonus;
+  return { done, missed, total, pct, earned, bonus, booksDone };
+}
+
+function updateStats() {
+  const m = calcMesada();
+  // streak: consecutive days with all tasks done
+  // simplified: check if today all marked done
+  const k = dateKey(new Date());
+  const dt = state.tasks[k] || {};
+  const todayDone = TASKS.every(t => dt[t.id] === 'done');
+  if (todayDone) {
+    if (state.stats.lastDone !== k) {
+      state.stats.streak++;
+      state.stats.lastDone = k;
+      if (state.stats.streak === 1 || state.stats.streak % 1 === 0) {
+        state.stats.perfectDays++;
+      }
+    }
+  }
+  state.stats.books = currentMonthBooks().filter(b => b.done).length;
+  saveState(state);
+  renderBadges();
+}
+
+// ── RENDER HOME ──────────────────────────────────────────────
+function renderHome() {
+  const dayTasks = getDayTasks(viewDate);
+  const today = new Date(); today.setHours(0,0,0,0);
+  const isToday = viewDate.getTime() === today.getTime();
+
+  // Date label
+  const wd = WEEKDAYS[viewDate.getDay()];
+  const d = viewDate.getDate();
+  const mo = MONTHS[viewDate.getMonth()];
+  document.getElementById('date-label').textContent = isToday ? `Hoje — ${wd}, ${d} ${mo}` : `${wd}, ${d} ${mo}`;
+
+  ['manha','tarde','noite'].forEach(period => {
+    const cont = document.getElementById('tasks-' + period);
+    cont.innerHTML = '';
+    TASKS.filter(t => t.period === period).forEach(task => {
+      const status = dayTasks[task.id] || null;
+      const card = document.createElement('div');
+      card.className = 'task-card' + (status === 'done' ? ' done' : status === 'missed' ? ' missed' : '');
+      card.innerHTML = `
+        <div class="task-icon">${task.icon}</div>
+        <div class="task-info">
+          <div class="task-name">${task.name}</div>
+          <div class="task-time">${task.time}</div>
+          ${isToday ? `<button class="mama-btn${status==='missed'?' active-miss':''}" onclick="event.stopPropagation();markMissed('${task.id}')">
+            ${status==='missed'?'↩️ Desfazer':'👩 Marcar como não fez'}
+          </button>` : ''}
+        </div>
+        <div class="task-status">${status === 'done' ? '⭐' : status === 'missed' ? '😢' : '○'}</div>
+      `;
+      if (isToday) {
+        card.addEventListener('click', () => {
+          if (status === 'done') {
+            setTask(task.id, null);
+            showToast('Tarefa desmarcada');
+          } else {
+            setTask(task.id, 'done');
+            showToast('⭐ Uhuuu! +1 estrela!');
+            spawnConf();
+          }
+        });
+      }
+      cont.appendChild(card);
+    });
+  });
+
+  // Mesada
+  const m = calcMesada();
+  const doneToday = Object.values(dayTasks).filter(v => v === 'done').length;
+  const totalToday = TASKS.length;
+  document.getElementById('mesada-val').textContent = `R$ ${m.earned.toFixed(2).replace('.',',')}`;
+  document.getElementById('stars-display').textContent = `${m.done} ⭐`;
+  document.getElementById('month-progress').style.width = (m.pct * 100) + '%';
+  document.getElementById('pct-display').textContent = Math.round(m.pct * 100) + '%';
+
+  // Summary panel
+  document.getElementById('sum-stars').textContent = m.done;
+  document.getElementById('sum-missed').textContent = m.missed;
+  document.getElementById('sum-books').textContent = m.booksDone;
+  document.getElementById('sum-total').textContent = `R$ ${m.earned.toFixed(0)}`;
+}
+
+function markMissed(taskId) {
+  const k = dateKey(viewDate);
+  const cur = (state.tasks[k] || {})[taskId];
+  if (cur === 'missed') {
+    setTask(taskId, null);
+    showToast('↩️ Desfeito');
+  } else {
+    setTask(taskId, 'missed');
+    showToast('😢 Marcado como não fez');
+  }
+}
+
+// ── RENDER BONUS ──────────────────────────────────────────────
+function renderBonus() {
+  const list = document.getElementById('bonus-books-list');
+  list.innerHTML = '';
+  const mb = currentMonthBooks();
+  if (mb.length === 0) {
+    list.innerHTML = `<div style="text-align:center;color:var(--muted);padding:20px;font-size:0.9rem">Nenhum livro adicionado ainda.<br>Clique em "Adicionar livro"! 📖</div>`;
+  } else {
+    mb.forEach((book, i) => {
+      const el = document.createElement('div');
+      el.className = 'bonus-book-item';
+      el.innerHTML = `
+        <div style="font-size:1.4rem">📕</div>
+        <input type="text" placeholder="Nome do livro..." value="${book.title}" onchange="updateBookTitle(${i}, this.value)">
+        <div class="bonus-book-check${book.done?' done':''}" onclick="toggleBook(${i})">${book.done?'✅':'○'}</div>
+      `;
+      list.appendChild(el);
+    });
+  }
+  const bonus = mb.filter(b => b.done).length * 20;
+  document.getElementById('bonus-total').textContent = `+R$ ${bonus},00`;
+}
+
+function addBook() {
+  const now = new Date();
+  const m = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0');
+  state.books.push({ title: '', done: false, month: m });
+  saveState(state);
+  renderBonus();
+}
+
+function toggleBook(i) {
+  const mb = currentMonthBooks();
+  const book = mb[i];
+  const globalIdx = state.books.indexOf(book);
+  state.books[globalIdx].done = !state.books[globalIdx].done;
+  saveState(state);
+  if (state.books[globalIdx].done) { showToast('🎉 Parabéns! +R$ 20,00 de bônus!'); spawnConf(); }
+  updateStats();
+  renderBonus();
+  renderHome();
+}
+
+function updateBookTitle(i, val) {
+  const mb = currentMonthBooks();
+  const globalIdx = state.books.indexOf(mb[i]);
+  state.books[globalIdx].title = val;
+  saveState(state);
+}
+
+// ── BADGES ──────────────────────────────────────────────
+function renderBadges() {
+  const grid = document.getElementById('badges-grid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  BADGES.forEach(b => {
+    const unlocked = b.cond(state.stats);
+    const el = document.createElement('div');
+    el.className = 'badge-card' + (unlocked ? ' unlocked' : '');
+    el.innerHTML = `<div class="badge-emoji">${unlocked ? b.emoji : '🔒'}</div><div class="badge-name">${b.name}</div>`;
+    grid.appendChild(el);
+  });
+}
+
+// ── UTILS ──────────────────────────────────────────────
+function changeDay(dir) {
+  viewDate = new Date(viewDate.getTime() + dir * 86400000);
+  renderHome();
+}
+
+function goPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  document.getElementById('nav-' + name).classList.add('active');
+  if (name === 'bonus') renderBonus();
+  if (name === 'mama') { renderHome(); renderBadges(); }
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._to);
+  t._to = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function spawnConf() {
+  const cols = ['#fbbf24','#f472b6','#34d399','#60a5fa','#a78bfa','#fb923c'];
+  for (let i = 0; i < 22; i++) {
+    const c = document.createElement('div');
+    c.className = 'conf';
+    c.style.cssText = `left:${20+Math.random()*60}%;top:${30+Math.random()*20}%;width:${7+Math.random()*7}px;height:${7+Math.random()*7}px;background:${cols[Math.floor(Math.random()*cols.length)]};animation-delay:${Math.random()*0.5}s;animation-duration:${1+Math.random()*0.8}s;`;
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 2500);
+  }
+}
+
+function resetDay() {
+  if (!confirm('Resetar todas as tarefas de hoje?')) return;
+  const k = dateKey(viewDate);
+  delete state.tasks[k];
+  saveState(state);
+  renderHome();
+  showToast('Tarefas resetadas!');
+}
+
+function resetMonth() {
+  if (!confirm('Resetar TODO o mês? Isso apaga tudo!')) return;
+  state.tasks = {};
+  state.books = state.books.filter(b => {
+    const now = new Date();
+    const m = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0');
+    return b.month !== m;
+  });
+  saveState(state);
+  renderHome();
+  showToast('Mês resetado!');
+}
+
+function markPaid() {
+  state.stats.paid = (state.stats.paid || 0) + 1;
+  saveState(state);
+  renderBadges();
+  showToast('🎉 Mesada marcada como paga!');
+  spawnConf();
+}
+
+// ── INIT ──────────────────────────────────────────────
+renderHome();
+renderBadges();
+</script>
+</body>
+</html>
